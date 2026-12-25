@@ -1,0 +1,17 @@
+{
+  "name": "Krikbuzz Live — Real-Time Cricket & AI",
+  "short_name": "Krikbuzz Live",
+  "description": "Sub-second live cricket scoreboard, ball-by-ball AI commentary, over predictions, fan chat, and grounded match Q&A.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070b14",
+  "theme_color": "#10b981",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

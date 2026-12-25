@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://postgres:5432/krikbuzz}
+    username: ${SPRING_DATASOURCE_USERNAME:krikbuzz}
+    password: ${SPRING_DATASOURCE_PASSWORD:krikbuzz_secret}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  h2:
+    console:
+      enabled: false
+
+krikbuzz:
+  redis:
+    enabled: true

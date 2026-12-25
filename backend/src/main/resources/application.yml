@@ -1,0 +1,66 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: krikbuzz-live
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:h2:file:./data/krikbuzz;DB_CLOSE_ON_EXIT=FALSE}
+    username: ${SPRING_DATASOURCE_USERNAME:sa}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+    driver-class-name: ${SPRING_DATASOURCE_DRIVER:org.h2.Driver}
+  jpa:
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:update}
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+  h2:
+    console:
+      enabled: ${H2_CONSOLE_ENABLED:true}
+      path: /h2-console
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 2000ms
+
+krikbuzz:
+  instance-id: ${INSTANCE_ID:node-1}
+  jwt:
+    secret: ${JWT_SECRET:KrikbuzzLiveSuperSecretJwtSigningKey2026ChangeInProduction!}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  admin:
+    email: ${ADMIN_EMAIL:admin@krikbuzz.live}
+    password: ${ADMIN_PASSWORD:Admin@123}
+    name: ${ADMIN_NAME:Match Referee Admin}
+  simulator:
+    enabled: ${SIMULATOR_ENABLED:true}
+    interval-ms: ${SIMULATOR_INTERVAL_MS:2600}
+    overs-per-innings: ${OVERS_PER_INNINGS:5}
+    match-id: ${DEMO_MATCH_ID:demo}
+  redis:
+    enabled: ${REDIS_ENABLED:false}
+    channel: ${REDIS_CHANNEL:krikbuzz:events}
+  ai:
+    provider: ${AI_PROVIDER:gemini}
+    api-key: ${AI_API_KEY:}
+    model: ${AI_MODEL:gemini-3.8-flash}
+    timeout-ms: ${AI_TIMEOUT_MS:4000}
+  rate-limit:
+    chat-max-messages: 5
+    chat-window-seconds: 10
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
