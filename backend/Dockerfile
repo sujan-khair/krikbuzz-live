@@ -1,10 +1,19 @@
 # Stage 1: Build Spring Boot fat JAR
 FROM maven:3.9.9-eclipse-temurin-17-alpine AS build
 WORKDIR /app
+
+# Use Google's Maven Central mirror to avoid HTTP 429 rate limits on shared cloud builders
+RUN printf '%s\n' \
+  '<settings><mirrors><mirror>' \
+  '<id>google-maven-central</id>' \
+  '<name>Google Maven Central Mirror</name>' \
+  '<url>https://maven-central.storage-download.googleapis.com/maven2/</url>' \
+  '<mirrorOf>central</mirrorOf>' \
+  '</mirror></mirrors></settings>' > /tmp/settings.xml
+
 COPY pom.xml .
-RUN mvn -q -B dependency:go-offline
 COPY src ./src
-RUN mvn -q -B clean package -DskipTests
+RUN mvn -B -s /tmp/settings.xml -Dmaven.artifact.threads=2 clean package -DskipTests
 
 # Stage 2: Minimal JRE runtime
 FROM eclipse-temurin:17-jre-alpine
