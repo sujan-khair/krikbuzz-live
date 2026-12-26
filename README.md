@@ -280,4 +280,4 @@ See **`docs/ARCHITECTURE.md`** for the full technical write-up. Summary:
    - **Single-JVM WebSocket sockets/memory:** scale horizontally behind Nginx/ALB across stateless WS nodes connected via **Redis Pub/Sub** (already implemented in `docker-compose.yml`), moving the WS edge to Netty/WebFlux or a managed gateway at extreme scale.
    - **Per-JVM rate limits:** already solved using an atomic **Redis Lua sliding-window script** shared across instances.
    - **Reconnect thundering herd on PostgreSQL:** serve recent replays (e.g., last 500 balls) from a **Redis List/Stream** ring buffer or local in-memory ring cache, with exponential backoff + jitter on clients.
-   - **Prediction/chat write contention:** buffer high-burst writes through a **Kafka / Redis Stream** worker pool and cache `GET /leaderboard?scope=cycle` briefly in Redis.
+   - **Prediction/chat write contention:** buffer high-burst writes through a **Kafka / Redis Stream** worker pool and cache `GET /leaderboard?scope=cycle` briefly in Redis.  
